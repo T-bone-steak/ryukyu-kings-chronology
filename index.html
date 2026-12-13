@@ -1,3 +1,186 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="UTF-8"><title>琉球王国 歴代王統年表</title><meta http-equiv="refresh" content="0; url=琉球歴代王統年表.html"></head>
-<body style="background:#0c0a07"><a href="琉球歴代王統年表.html" style="color:#c9a44a">琉球王国 歴代王統年表へ</a></body></html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>琉球の歴史 ── 六つの章</title>
+<meta name="claude:search" content="琉球の歴史を扱う6ページのサイトの入口になるトップページ。首里城の写真が切り替わるヘッダーの下に、歴代王統年表・首里の誕生・史料集成・人物誌・考古学・言語学の各章へのカードと、時代区分の図からたどる入口を並べる。黒地に金の明朝体で組んだ、図録や博物館の展示案内のような見た目。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/sub.css">
+<style>
+/* VOICE: 既存6ページと同じ、図録の扉のような静かな格調
+   IDEA: 博物館の展示室入口にある章立て案内板
+   PICTURE: 年表ページと同じ首里城写真のクロスフェード＋左三つ巴
+   COLOUR and TYPE: sub.css の黒地・金系と Shippori Mincho / Cormorant Garamond をそのまま使う
+   LAYOUT: 帯ヘッダー → 案内文 → 6章のカード → 時代区分図からの入口 → フッター */
+:root{color-scheme:dark}
+html{scroll-padding-top:80px}
+/* header: 年表ページの masthead を流用 */
+.masthead{padding:76px 0 64px;text-align:center;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.masthead>*:not(.shuri-photo){position:relative;z-index:2}
+.shuri-photo{position:absolute;inset:0;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 96%);mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 96%)}
+.shuri-photo::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(12,10,7,.55) 0%,rgba(12,10,7,.15) 70%)}
+.shuri-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:saturate(.7) sepia(.1) brightness(1.15);transition:opacity 1.6s ease}
+.shuri-photo img.active{opacity:.6}
+.crest{display:flex;justify-content:center;margin-bottom:26px}
+.crest img{width:64px;height:64px;display:block;filter:invert(76%) sepia(40%) saturate(440%) hue-rotate(5deg) brightness(95%) contrast(88%);opacity:.95;animation:spin 90s linear infinite}
+.masthead .en{font-family:var(--serif-en);font-size:13px;letter-spacing:.42em;color:var(--gold-3);text-transform:uppercase;margin-bottom:18px;text-shadow:0 1px 10px rgba(12,10,7,.9)}
+.masthead h1{font-weight:600;font-size:clamp(34px,6vw,60px);color:var(--gold-3);letter-spacing:.18em;text-indent:.18em;line-height:1.3;text-shadow:0 2px 18px rgba(12,10,7,.8)}
+.masthead .subtitle{margin-top:14px;font-size:13px;letter-spacing:.3em;color:#d6c8a0;text-shadow:0 1px 10px rgba(12,10,7,.9)}
+.masthead .rule{width:280px;max-width:70%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:30px auto 0}
+.masthead .meta{margin-top:18px;font-size:11.5px;letter-spacing:.18em;color:#a9997a;text-shadow:0 1px 10px rgba(12,10,7,.9)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.masthead .en,.masthead h1,.masthead .subtitle,.masthead .meta{animation:rise .9s ease both}
+.masthead h1{animation-delay:.15s}.masthead .subtitle{animation-delay:.3s}.masthead .meta{animation-delay:.45s}
+/* chapter cards: 年表の dynasty カードの四隅金具を流用 */
+.sec-title{margin:60px 0 22px;display:flex;align-items:center;gap:18px}
+.sec-title .nub{width:8px;height:8px;background:var(--gold);transform:rotate(45deg);flex-shrink:0}
+.sec-title h2{font-size:18px;font-weight:600;color:var(--gold-2);letter-spacing:.22em;white-space:nowrap}
+.sec-title .line{flex:1;height:1px;background:linear-gradient(90deg,var(--gold-soft),transparent)}
+.sec-title .roman{font-family:var(--serif-en);font-size:11px;letter-spacing:.5em;color:var(--gold-soft);text-transform:uppercase;white-space:nowrap}
+.chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ch{position:relative;display:flex;flex-direction:column;background:var(--bg-2);border:1px solid var(--line);color:var(--ink);transition:border-color .25s,background .25s}
+.ch::before,.ch::after,.ch .c3,.ch .c4{content:"";position:absolute;width:16px;height:16px;border:1px solid var(--gold);pointer-events:none;z-index:2}
+.ch::before{top:-1px;left:-1px;border-right:none;border-bottom:none}
+.ch::after{top:-1px;right:-1px;border-left:none;border-bottom:none}
+.ch .c3{bottom:-1px;left:-1px;border-right:none;border-top:none}
+.ch .c4{bottom:-1px;right:-1px;border-left:none;border-top:none}
+.ch:hover,.ch:focus-visible{border-color:var(--gold-soft);background:var(--bg-3);color:var(--ink)}
+.ch:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+.ch .ph{height:110px;overflow:hidden;border-bottom:1px solid var(--line)}
+.ch .ph img{width:100%;height:100%;object-fit:cover;opacity:.42;filter:saturate(.6) sepia(.2);transition:opacity .3s}
+.ch:hover .ph img{opacity:.62}
+.ch .bd{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.ch .en{font-family:var(--serif-en);font-size:11px;letter-spacing:.36em;color:var(--gold);text-transform:uppercase}
+.ch h3{margin-top:6px;font-size:22px;font-weight:600;color:var(--gold-3);letter-spacing:.14em;line-height:1.4}
+.ch .sub{margin-top:2px;font-size:12px;color:var(--ink-2);letter-spacing:.14em}
+.ch p{margin-top:14px;font-size:13.5px;color:var(--ink-2);line-height:2}
+.ch .eras{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}
+.ch .eras span{font-size:10.5px;padding:2px 9px;border:1px solid var(--line-2);color:var(--ink-2);letter-spacing:.12em}
+.ch .ft{margin-top:auto;padding-top:16px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:11.5px;letter-spacing:.14em}
+.ch .ft .n{color:var(--ink-3)}
+.ch .ft .go{color:var(--gold-2);white-space:nowrap}
+.ch:hover .ft .go{color:var(--gold-3)}
+@media(max-width:900px){.chapters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.chapters{grid-template-columns:minmax(0,1fr)}.sec-title .roman{display:none}.ch .ph{height:84px}}
+/* period figure: 考古学ページの図をリンク付きで流用 */
+.fig a rect{transition:fill .2s}
+.fig a:hover rect,.fig a:focus rect{fill:rgba(201,164,74,.22)}
+.fig a:focus{outline:none}
+.fig a:focus-visible rect{stroke-width:2}
+.howto{margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;font-size:12.5px;color:var(--ink-2);line-height:1.9}
+.howto div{padding:12px 16px;border:1px solid var(--line)}
+.howto b{color:var(--gold-2);font-weight:500;letter-spacing:.12em;margin-right:8px}
+.howto .ds{border-style:dashed;border-color:rgba(62,136,112,.5)}
+.howto .ds b{color:var(--teal)}
+@media(max-width:600px){.howto{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.crest img,.masthead *{animation:none!important}.shuri-photo img{transition:none}}
+</style>
+</head>
+<body>
+<div class="page">
+<nav class="sitenav"><a href="index.html" class="on">トップ</a><a href="琉球歴代王統年表.html">歴代王統年表</a><a href="首里の誕生.html">首里の誕生</a><a href="琉球史料集成.html">史料集成</a><a href="琉球人物誌.html">人物誌</a><a href="琉球考古学.html">考古学</a><a href="琉球言語学.html">言語学</a></nav>
+
+<header class="masthead inner">
+<div class="shuri-photo" id="shuriSlideshow">
+<img src="assets/shuri-photo.jpg" alt="" style="object-position:center 30%">
+<img src="assets/shuri-photo-2.jpg" alt="" style="object-position:center 40%">
+<img src="assets/shuri-photo-3.jpg" alt="" style="object-position:center 55%">
+</div>
+<div class="crest"><img src="assets/hidari-mitsudomoe.png" alt="左三つ巴"></div>
+<div class="en">History of Ryukyu</div>
+<h1>琉球の歴史</h1>
+<div class="subtitle">旧石器時代から近現代まで　六つの章で</div>
+<div class="rule"></div>
+<div class="meta">王統 ／ 首里 ／ 史料 ／ 人物 ／ 遺跡 ／ ことば</div>
+</header>
+
+<div class="inner">
+<div class="lead">琉球の歴史を、王統・都・史料・人物・遺跡・ことばの六つの章に分けてまとめた。各ページは年代順に並び、項目ごとに典拠を示している。解釈が分かれる点は「諸説」として本文と分けた。どの章から読んでもよいが、初めてなら歴代王統年表で全体の流れをつかむとほかの章が読みやすい。</div>
+
+<div class="sec-title" id="chapters"><div class="nub"></div><h2>六つの章</h2><div class="line"></div><div class="roman">Chapters</div></div>
+<div class="chapters">
+
+<a class="ch" href="琉球歴代王統年表.html"><span class="c3"></span><span class="c4"></span>
+<div class="ph"><img src="assets/shuri-photo.jpg" alt="" style="object-position:center 30%"></div>
+<div class="bd"><div class="en">Royal Dynasties</div><h3>歴代王統年表</h3><div class="sub">神話時代 — 琉球処分・1879年</div>
+<p>天孫氏・舜天から第二尚氏まで、王統と三山時代を一覧にした。舜天・天孫氏の在位年と事績は伝説に基づく。</p>
+<div class="eras"><span>英祖王統</span><span>察度王統</span><span>三山時代</span><span>第一尚氏</span><span>第二尚氏</span></div>
+<div class="ft"><span class="n">7 王統・時代</span><span class="go">ひらく →</span></div></div></a>
+
+<a class="ch" href="首里の誕生.html"><span class="c3"></span><span class="c4"></span>
+<div class="ph"><img src="assets/shuri-photo.jpg" alt="" style="object-position:center 70%"></div>
+<div class="bd"><div class="en">The Making of Shuri</div><h3>首里の誕生</h3><div class="sub">尚泰久から尚真まで　寺と鐘の都</div>
+<p>15世紀半ばから16世紀初めに首里城のまわりへ建てられた臨済宗の寺と鐘を、尚泰久王・尚円王・尚真王の3代でたどる。</p>
+<div class="eras"><span>尚泰久王の寺</span><span>琉球の鐘</span><span>天王寺</span><span>円覚寺</span><span>旧那覇の海岸線</span></div>
+<div class="ft"><span class="n">8 項目</span><span class="go">ひらく →</span></div></div></a>
+
+<a class="ch" href="琉球史料集成.html"><span class="c3"></span><span class="c4"></span>
+<div class="ph"><img src="assets/shuri-photo-2.jpg" alt="" style="object-position:center 40%"></div>
+<div class="bd"><div class="en">Sources</div><h3>史料集成</h3><div class="sub">書物・碑文・外国史料を年代順に</div>
+<p>琉球にかかわる書物・碑文・外国史料を、古代から19世紀まで年代順に並べた。各項に史料名・所蔵・刊本を示した。</p>
+<div class="eras"><span>古代—13世紀</span><span>14—16世紀</span><span>17—19世紀</span></div>
+<div class="ft"><span class="n">30 点</span><span class="go">ひらく →</span></div></div></a>
+
+<a class="ch" href="琉球人物誌.html"><span class="c3"></span><span class="c4"></span>
+<div class="ph"><img src="assets/shuri-photo-3.jpg" alt="" style="object-position:center 50%"></div>
+<div class="bd"><div class="en">People of Ryukyu</div><h3>人物誌</h3><div class="sub">政治家と偉人を年代順に</div>
+<p>政治家と偉人を時代ごとに並べた。生没年と事績は主に王府の史書と、自治体・博物館の解説による。</p>
+<div class="eras"><span>古琉球</span><span>近世琉球</span><span>近代・現代</span></div>
+<div class="ft"><span class="n">24 人</span><span class="go">ひらく →</span></div></div></a>
+
+<a class="ch" href="琉球考古学.html"><span class="c3"></span><span class="c4"></span>
+<div class="ph"><img src="assets/shuri-photo-2.jpg" alt="" style="object-position:center 85%"></div>
+<div class="bd"><div class="en">Archaeology</div><h3>考古学</h3><div class="sub">遺跡が語る島の歴史</div>
+<p>文字の記録が始まる前の琉球を、遺跡と出土品からたどる。年代は主に放射性炭素年代測定による推定値で、調査が進むと改められることがある。</p>
+<div class="eras"><span>旧石器時代</span><span>貝塚時代</span><span>城久遺跡群</span><span>グスク時代</span><span>首里城の発掘</span></div>
+<div class="ft"><span class="n">8 項目</span><span class="go">ひらく →</span></div></div></a>
+
+<a class="ch" href="琉球言語学.html"><span class="c3"></span><span class="c4"></span>
+<div class="ph"><img src="assets/shuri-photo-3.jpg" alt="" style="object-position:center 20%"></div>
+<div class="bd"><div class="en">Languages</div><h3>言語学</h3><div class="sub">島ことばの成り立ち</div>
+<p>日本語と共通の祖先を持ちながら島ごとに分かれて発達したことばを、系統・区分・文献・文字・地名と人名の読みの順にたどる。</p>
+<div class="eras"><span>系統と分岐</span><span>下位区分</span><span>おもろさうし</span><span>文字の使い方</span><span>地名・人名</span></div>
+<div class="ft"><span class="n">6 項目</span><span class="go">ひらく →</span></div></div></a>
+
+</div>
+
+<div class="sec-title" id="eras"><div class="nub"></div><h2>時代からたどる</h2><div class="line"></div><div class="roman">By Period</div></div>
+<figure class="fig" aria-label="沖縄の時代区分と各章への入口">
+<svg viewBox="0 0 720 150" role="img" font-family="Shippori Mincho, serif">
+<g font-size="13" text-anchor="middle">
+<a href="琉球考古学.html#kyu"><rect x="10" y="40" width="250" height="44" fill="rgba(201,164,74,.08)" stroke="#8a7332"></rect><text x="135" y="67" fill="#f0d894">旧石器時代</text></a>
+<a href="琉球考古学.html#kaizuka"><rect x="260" y="40" width="270" height="44" fill="rgba(62,136,112,.10)" stroke="#3e8870"></rect><text x="395" y="67" fill="#f0d894">貝塚時代（前期・後期）</text></a>
+<a href="琉球考古学.html#gusuku"><rect x="530" y="40" width="110" height="44" fill="rgba(160,64,48,.12)" stroke="#a04030"></rect><text x="585" y="67" fill="#f0d894">グスク時代</text></a>
+<a href="琉球歴代王統年表.html"><rect x="640" y="40" width="70" height="44" fill="rgba(201,164,74,.16)" stroke="#c9a44a"></rect><text x="675" y="67" fill="#f0d894" font-size="12">王国</text></a>
+</g>
+<g font-size="11" fill="#b8a980" text-anchor="middle"><text x="10" y="106" text-anchor="start">約3万年前</text><text x="260" y="106">約7000年前</text><text x="530" y="106">11–12世紀</text><text x="640" y="106">1429</text><text x="710" y="106" text-anchor="end">1879</text></g>
+<text x="10" y="134" fill="#7a6f54" font-size="10.5">※ 長さは年数に比例しない。時代の境目の年代には諸説がある。</text>
+</svg>
+<figcaption class="cap"><b>図</b>沖縄の時代区分（模式図）。帯を押すと、考古学の各時代と歴代王統年表へ移る。区分と年代は考古学ページの図と同じで、境目には諸説がある。出典：沖縄県「沖縄の歴史 時代区分」、沖縄県立埋蔵文化財センター</figcaption>
+</figure>
+
+<div class="howto">
+<div><b>Source</b>各項目の末尾に、史料名・所蔵・刊本や報告書などの典拠を示した。</div>
+<div class="ds"><b>諸説</b>解釈が分かれている点は、本文と分けて点線の枠に記した。</div>
+</div>
+
+<div class="pager"><a href="琉球歴代王統年表.html"><small>Start</small>歴代王統年表から読む →</a></div>
+<footer class="footer"><img class="mon" src="assets/hidari-mitsudomoe.png" alt="左三つ巴"><div class="note">※ 年代・事績は主に王府の史書、碑文、自治体・博物館の解説、発掘調査の報告による。典拠は各ページの項目ごとに示した。</div></footer>
+</div>
+</div>
+<script>
+{
+const imgs=document.querySelectorAll('#shuriSlideshow img');
+const order=[...imgs.keys()];
+for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+let pos=0;imgs[order[0]].classList.add('active');
+const still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!still)setInterval(()=>{imgs[order[pos]].classList.remove('active');pos=(pos+1)%order.length;imgs[order[pos]].classList.add('active')},6000);
+}
+</script>
+</body>
+</html>
